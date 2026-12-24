@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 660 640">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#16ebae" stop-opacity=".35"/><stop offset="1" stop-color="#16ebae" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metal"><stop stop-color="#38555c"/><stop offset=".04" stop-color="#192e35"/><stop offset=".46" stop-color="#29474c"/><stop offset=".5" stop-color="#48706e"/><stop offset=".51" stop-color="#13252c"/><stop offset=".96" stop-color="#081116"/><stop offset="1" stop-color="#26404a"/></linearGradient>
+ <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#809b9d"/><stop offset=".32" stop-color="#36585e"/><stop offset=".65" stop-color="#182e36"/><stop offset="1" stop-color="#528783"/></linearGradient>
+ <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+ <pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 40 0 80 20 40 40Z" fill="none" stroke="#90d5d2" stroke-opacity=".13"/><circle cx="40" r="2" fill="#85cabe"/></pattern>
+ <mask id="fade"><circle cx="330" cy="320" r="330" fill="url(#halo)" style="mask-type:alpha"/></mask>
+ <path id="face" d="M-187 -7 -14 -94 Q0 -101 14 -94 L187 -7 Q201 0 187 7 L14 94 Q0 101 -14 94 L-187 7 Q-201 0 -187 -7Z"/>
+ <path id="edge" d="M-190 47 -14 135 Q0 142 14 135 L190 47" fill="none" stroke="#52ffce" stroke-width="5"/>
+ <g id="server">
+  <use xlink:href="#edge" filter="url(#blur)" stroke-width="15"/>
+  <use xlink:href="#edge"/>
+  <path d="M-194 0v36q0 6 9 10l171 86q14 7 28 0l171-86q9-4 9-10V0Z" fill="url(#metal)" stroke="#668687"/>
+  <use xlink:href="#face" fill="url(#glass)" stroke="#bce9dd" stroke-width="1.5"/>
+  <use xlink:href="#face" transform="scale(.92)" fill="none" stroke="#9be5da" opacity=".42"/>
+  <g transform="translate(-172 31) skewY(26.56)">
+   <rect width="56" height="13" rx="4" fill="#08161a"/>
+   <path d="M6 6h7m6 0h7m6 0h7" stroke-width="5" stroke="#68ffd2"/>
+   <path d="M6 6h36" stroke-width="6" stroke="#68ffd2" filter="url(#blur)"/>
+   <path d="M76 7h72" stroke="#09171d" stroke-width="15" stroke-dasharray="3 4"/>
+  </g>
+  <path d="M24 111l145-72" stroke="#32474b" stroke-width="17" stroke-dasharray="2 5"/>
+ </g>
+ <g id="wire" fill="none">
+  <path id="route" d="M330 503l-136 68-148-74m266-4-117 58-84-42v-38l-95-48m270 61-64 32-76-38v-30L22 386M139 326 40 277v-55l97-49V94"/>
+  <use xlink:href="#route" stroke="#357769"/>
+  <use class="flow" xlink:href="#route" stroke="#71ffd5" stroke-width="2" stroke-dasharray="16 144"/>
+  <g fill="#7fffdc"><circle cx="46" cy="497" r="4"/><circle cx="137" cy="94" r="4"/><circle cx="40" cy="277" r="3"/></g>
+ </g>
+</defs>
+<circle cx="330" cy="320" r="320" fill="url(#halo)"/>
+<rect width="660" height="640" fill="url(#grid)" mask="url(#fade)"/>
+<use xlink:href="#wire"/>
+<use xlink:href="#wire" transform="translate(660 0) scale(-1 1)"/>
+<g transform="translate(330 449)">
+ <use xlink:href="#face" transform="scale(1.32)" fill="#11282c" stroke="#38746e"/>
+ <use xlink:href="#face" transform="scale(1.22)" fill="url(#grid)" stroke="#69ecbc" stroke-dasharray="4 6"/>
+ <use xlink:href="#edge" filter="url(#blur)"/>
+</g>
+<use xlink:href="#server" x="330" y="376"/>
+<use xlink:href="#server" x="330" y="281"/>
+<g transform="translate(330 186)">
+ <g class="lid">
+  <use xlink:href="#server"/>
+  <use xlink:href="#face" fill="url(#grid)" opacity=".6"/>
+  <g transform="scale(1 .55)" stroke="#90ffda" fill="none">
+   <circle r="80" opacity=".6" stroke-dasharray="2 6" stroke-width="4"/>
+   <circle r="69" opacity=".6"/>
+   <path id="pulse" d="M-87 0h48l13-24 23 71 20-96 14 49h56" stroke-width="7" stroke-linejoin="round"/>
+   <use xlink:href="#pulse" filter="url(#blur)" stroke-width="15"/>
+  </g>
+ </g>
+</g>
+</svg>

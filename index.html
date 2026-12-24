@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khaled Taha · Senior DevOps Engineer | Back online</title>
+  <meta name="description" content="Khaled Taha, Senior DevOps Engineer. AWS and Azure infrastructure, Kubernetes, cloud costs, security and release engineering. Projects, certifications and downloadable CV.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="portfolio.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#intro">Skip to content</a>
+  <header>
+    <a class="brand" href="#top">
+      <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="currentColor" d="M1 3h7v28H1zm8 14L21 3h9L18 17l12 14h-9zM26 17l6-7 6 7-6 7z"/></svg>
+      Khaled Taha
+    </a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="primary">Menu</button>
+    <nav id="primary" aria-label="Main">
+      <a href="#recovery">Recovery</a>
+      <a href="#work">Projects</a>
+      <a href="#experience">Skills</a>
+      <a href="#career">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a class="outline" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section id="intro" tabindex="-1">
+      <div>
+        <div class="label"><i></i> Senior DevOps Engineer</div>
+        <h1>Back<br>online<span>.</span></h1>
+        <p class="pitch">I build and run Kubernetes platforms on AWS and Azure, from the first deployment to the middle of an outage.</p>
+        <p>When a production cluster went dark, I traced the failure to node authentication. We had traffic flowing again in <strong>30 minutes</strong>.</p>
+        <div class="actions">
+          <a class="button" href="#recovery">See the recovery <span aria-hidden="true">↓</span></a>
+          <a class="outline" href="Khaled-Taha-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="badge-link" href="#certifications">Golden Kubestronaut · CKA · AWS Certified <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="visual" id="live">
+          <div class="viewport">
+            <img class="still" src="cluster-static.svg" alt="" width="660" height="640">
+            <div class="lines" aria-hidden="true"></div>
+          </div>
+          <div class="instrument">
+            <span class="state"><i></i><span>Traffic flowing</span></span>
+            <button type="button" class="motion" hidden>Pause motion</button>
+          </div>
+        </div>
+    </section>
+    <section id="recovery" tabindex="-1">
+      <div class="label">01 &nbsp; / &nbsp; Recovery story</div>
+      <h2>Inside an EKS outage<span>.</span></h2>
+      <div class="incident">
+        <div class="monitor"><div class="visual" id="replay">
+          <div class="viewport">
+            <img class="still" src="cluster-static.svg" alt="" width="660" height="640">
+            <div class="lines" aria-hidden="true"></div>
+          </div>
+          <div class="instrument">
+            <span class="state"><i></i><span>Traffic flowing</span></span>
+            <button type="button" class="motion" hidden>Pause motion</button>
+          </div>
+        </div>
+          <div class="controls" aria-label="Recovery stages"><a href="#step1" aria-label="01 · Normal operation">01</a><a href="#step2" aria-label="02 · Outage">02</a><a href="#step3" aria-label="03 · Diagnosis">03</a><a href="#step4" aria-label="04 · Repair">04</a><a href="#step5" aria-label="05 · Recovery">05</a></div>
+        </div>
+        <div class="stages">
+          <article id="step1" data-state="Traffic flowing" tabindex="-1">
+            <div class="label">01 · Normal operation</div><h3>The cluster was serving traffic</h3>
+            <p>On our Amazon EKS cluster, worker nodes handled application traffic. Each worker used an agent called kubelet to stay connected to the Kubernetes control plane.</p>
+          </article>
+          <article id="step2" data-state="Workers disconnected" tabindex="-1">
+            <div class="label">02 · Outage</div><h3>Production traffic stopped</h3>
+            <p>The workers disconnected. Each attempt to rejoin failed, leaving the cluster unable to serve requests. I connected directly to the affected EC2 instances to see what the machines were reporting.</p>
+          </article>
+          <article id="step3" data-state="Authentication failed" tabindex="-1">
+            <div class="label">03 · Diagnosis</div><h3>The clue was in the kubelet logs</h3>
+            <p>The API server was rejecting the workers’ attempts to authenticate. That narrowed the investigation to the configuration Kubernetes used to recognize its nodes.</p>
+          </article>
+          <article id="step4" data-state="Nodes reconnecting" tabindex="-1">
+            <div class="label">04 · Repair</div><h3>One configuration change</h3>
+            <p>I traced the errors to an outdated ConfigMap that controlled node access. I corrected the configuration and watched the workers rejoin the cluster.</p>
+          </article>
+          <article id="step5" data-state="Traffic restored" tabindex="-1">
+            <div class="label">05 · Recovery</div><h3>Back online in 30 minutes</h3>
+            <p>Once every worker had rejoined, I checked the result that mattered to customers. Production traffic was back in full within <strong>30 minutes</strong> of the outage.</p>
+          </article>
+          <a class="profile-link" href="#step1">Replay the recovery ↑</a>
+        </div>
+      </div>
+    </section>
+    <section id="work" tabindex="-1" aria-labelledby="work-title">
+      <div class="label">02 &nbsp; / &nbsp; Portfolio</div>
+      <h2 id="work-title">Selected projects<span>.</span></h2>
+      <div class="work-grid">
+        <article id="schema">
+          <a class="byline" href="#restaurant">Restaurant365 · Release engineering</a>
+          <h3>The last database decides when a release can start</h3>
+          <p>A single migration job ran for three hours and reached 5,119 customers. We had nearly <strong>7,800</strong> to get through before we could make database checks a required part of every release.</p>
+          <details>
+            <summary>How we knew it was safe to deploy</summary>
+            <p>I split the Flyway migration across eight GitLab CI jobs. Each customer had to land in the same group every time, including on a retry. I used a stable hash to assign the groups.</p>
+            <p>The eight jobs finished in <strong>59–70 minutes</strong> on the first run. That eleven-minute gap mattered. If deployment started when the first job finished, some customers would still be waiting for their schema changes.</p>
+            <p>All 130 regression tests passed. I also ran a separate pipeline to verify that deployment waited for the slowest job. With that check in place, the team restored mandatory schema checks before production releases.</p>
+          </details>
+        </article>
+        <article id="azure-cost">
+          <a class="byline" href="#social">Homyt · Cloud costs</a>
+          <h3>Where the Azure bill was going</h3>
+          <p>Our Azure bill covered three Kubernetes clusters, messaging services and the tools we used to ship code. I wanted to know which costs came from running the application and which came from the way we built and deployed it.</p>
+          <details>
+            <summary>What changed in the clusters and pipelines</summary>
+            <p>I compared the resources we reserved for Redis and RabbitMQ with what they used. I tuned their CPU and memory allocations with the Vertical Pod Autoscaler, adjusted the size of the node pools and added cost monitoring.</p>
+            <p>On the delivery side, I led the move from Azure DevOps to Jenkins on Kubernetes and set up Harbor to cache container images. Together, the infrastructure and pipeline changes brought monthly Azure spending down by <strong>33%</strong>.</p>
+          </details>
+        </article>
+        <article id="aws-platform">
+          <a class="byline" href="#education">Quizplus · Infrastructure as code</a>
+          <h3>Upgrading a platform that was already live</h3>
+          <p>We had about 20 microservices across development, staging and production. Parts of the AWS setup had been configured by hand, and we needed to move services between clusters while keeping them available.</p>
+          <details>
+            <summary>How I staged the move</summary>
+            <p>I imported the existing AWS resources into reusable Terraform modules. Automated plan checks in merge requests let the team see what would change in each environment before applying it.</p>
+            <p>I upgraded Amazon EKS in stages from <strong>1.21 to 1.30</strong> and used Linkerd so services could communicate across clusters during the migration. The planned upgrades finished without downtime.</p>
+          </details>
+        </article>
+        <article id="alerts">
+          <a class="byline" href="#restaurant">Restaurant365 · On-call operations</a>
+          <h3>Which alerts deserved a page?</h3>
+          <p>A brief rise in latency and an autoscaler running out of capacity can both look like trouble. Before asking someone to respond, I wanted to know how often each warning would have fired during an ordinary month.</p>
+          <details>
+            <summary>What a month of telemetry revealed</summary>
+            <p>I set up <strong>28 Grafana alert rules</strong> across four production workloads and replayed 30 days of telemetry to estimate alert volume. I sent early warnings to Slack so the team could investigate without paging someone for every short-lived spike.</p>
+            <p>The alerts helped me spot memory failures, autoscalers at their limits and HTTP errors affecting particular customers. I worked with the inventory team to separate problems that needed application changes from those we could address in the infrastructure.</p>
+          </details>
+        </article>
+        <article id="image-scan">
+          <a class="byline" href="#restaurant">Restaurant365 · Container security</a>
+          <h3>What a scan could tell a developer</h3>
+          <p>The first frontend image we scanned had <strong>13 high-severity findings</strong>. A report could tell developers what was in the image. We also needed a way to decide when a finding should stop a build.</p>
+          <details>
+            <summary>What the follow-up scan showed</summary>
+            <p>I built a reusable Trivy component with two modes. A team could review the findings while its pipeline continued, or configure the job to block the build.</p>
+            <p>To resolve the last three findings, I pinned the base image and set minimum versions for the affected packages. I scanned the updated development image again. It had <strong>no high or critical findings</strong>.</p>
+          </details>
+        </article>
+        <article id="previews">
+          <a class="byline" href="#restaurant">Restaurant365 · Developer experience</a>
+          <h3>A place to try a change before release</h3>
+          <p>As teams consolidated development environments, reviewers still needed somewhere to try a particular change. I added temporary environments for <strong>seven applications</strong> so reviewers could open a working version of the app.</p>
+          <details>
+            <summary>How the review environments worked</summary>
+            <p>I connected GitLab CI with Argo CD ApplicationSets to create the temporary deployments. As teams moved to the new setup, I removed obsolete deployment stages across 20 repositories.</p>
+            <p>For the inventory application, I also set up blue-green delivery in development. Argo Rollouts let us send preview traffic to the new version and check its health before switching traffic over.</p>
+          </details>
+        </article>
+      </div>
+      <a class="profile-link" href="#recovery">Read the EKS recovery story <span aria-hidden="true">↑</span></a>
+    </section>
+    <section id="experience" tabindex="-1">
+      <div class="label">03 &nbsp; / &nbsp; Technical skills</div>
+      <h2>Cloud and platform engineering<span>.</span></h2>
+
+      <div class="architecture">
+        <div class="map" aria-label="Explore a platform by layer">
+          <div class="label">Explore the stack</div>
+          <div class="mapbuttons"><button type="button" data-layer="0" aria-pressed="false">Ingress</button><button type="button" data-layer="1" aria-pressed="false">Cloud</button><button type="button" data-layer="2" aria-pressed="false">Delivery</button><button type="button" data-layer="3" aria-pressed="false">Telemetry</button><button type="button" data-layer="4" aria-pressed="false">Data</button><button type="button" data-layer="5" aria-pressed="false">Security</button><button type="button" data-layer="6" aria-pressed="false">Runtime</button><button type="button" data-layer="7" aria-pressed="false">Cost</button></div>
+          <div class="map-detail" aria-live="polite"></div>
+        </div>
+      </div>
+      <dl class="skills">
+        <div>
+          <dt><a href="#social">Kubernetes &amp; networking<span aria-hidden="true">↓</span></a></dt>
+          <dd>Azure Kubernetes Service (AKS), Karpenter, Docker, Helm, Traefik, Ingress-NGINX, cert-manager, Linkerd, network policies, Azure Service Operator, Azure Files CSI, PodDisruptionBudgets</dd>
+        </div>
+        <div>
+          <dt><a href="#education">AWS &amp; infrastructure as code<span aria-hidden="true">↓</span></a></dt>
+          <dd>Amazon EKS, Terraform, VPC, IAM, Lambda, CloudFront, WAF, SES, DMS, Aurora MySQL, EC2, RDS, SQS, Terraform state imports</dd>
+        </div>
+        <div>
+          <dt><a href="#restaurant">Release engineering &amp; GitOps<span aria-hidden="true">↓</span></a></dt>
+          <dd>GitLab CI, Flyway, SQL Server, Argo CD, Argo Rollouts, Flux CD, KEDA, Jenkins, Azure DevOps, Harbor, Kaniko, Codemagic, PowerShell, blue-green deployments</dd>
+        </div>
+        <div>
+          <dt><a href="#recovery">Observability &amp; incident response<span aria-hidden="true">↓</span></a></dt>
+          <dd>Kubelet diagnostics, node authentication, Grafana, Loki, Prometheus, Alertmanager, OpenTelemetry, Alloy, ELK, OpenSearch, k6, DORA metrics, rollback runbooks</dd>
+        </div>
+        <div>
+          <dt><a href="#social">GPU inference &amp; data systems<span aria-hidden="true">↓</span></a></dt>
+          <dd>CUDA, Ollama, Kafka, Flink, RabbitMQ, Redis, PostgreSQL, GPU autoscaling, Event Hubs, Azure Service Bus</dd>
+        </div>
+        <div>
+          <dt><a href="#restaurant">Security &amp; automation<span aria-hidden="true">↓</span></a></dt>
+          <dd>Azure Key Vault, Secrets Store CSI, Trivy, AWS Secrets Manager, SOPS, RBAC, Entra ID, workload identity, n8n, Amazon Bedrock</dd>
+        </div>
+        <div>
+          <dt><a href="#restaurant">Software &amp; scripting<span aria-hidden="true">↓</span></a></dt>
+          <dd>Python, Bash, PowerShell, Java, Spring Boot, TypeScript, JavaScript, Node.js, PHP, IndexedDB, Linux, Windows, .NET deployment</dd>
+        </div>
+        <div>
+          <dt><a href="#education">Cloud costs, data &amp; email<span aria-hidden="true">↓</span></a></dt>
+          <dd>FinOps, right-sizing, storage cost analysis, MySQL upgrades, database migrations, backups, DNS, SES, Postal, bounce handling and deliverability</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="career" tabindex="-1">
+      <div class="label">04 &nbsp; / &nbsp; Experience</div>
+      <h2>Work history<span>.</span></h2>
+      <div class="career">
+        <article id="restaurant" tabindex="-1">
+          <div class="period">July 2025 – Present</div>
+          <div>
+            <h3>Foothill Technology Solutions / Restaurant365</h3>
+            <p class="role">DevOps Engineer</p>
+            <p>At Foothill, I work with the teams that release Restaurant365. When a deployment times out, the team has to answer a tricky question. Did the application fail, or did the pipeline simply stop waiting for it?</p>
+            <p>I wrote rollback procedures for four applications that explain how to tell the difference. They cover which region to check first, how to verify what the CDN is serving and when to expect a deployment to finish based on previous releases.</p>
+            <p>That work also shaped how I reviewed production readiness. I compared code and deployment settings in <strong>22 repositories</strong> with what was actually running in Kubernetes. For the five most frequently changed repositories, I published 21 priority actions with owners and launch criteria.</p>
+            <p>I built tools for the engineers doing the investigation, too. One workflow strips repetitive lines from failed GitLab jobs and uses Amazon Bedrock to suggest whether the likely cause is code, infrastructure or a flaky test. The Slack message includes a confidence level and a fallback if classification fails.</p>
+          </div>
+        </article>
+        <article id="social" tabindex="-1">
+          <div class="period">Sep 2024 – Jul 2025</div>
+          <div>
+            <h3>Homyt</h3>
+            <p class="role">DevOps Engineer (Azure, Kubernetes &amp; AI Infrastructure)</p>
+            <p>At Homyt, I ran three Azure Kubernetes Service clusters for development, production and GPU workloads. The team wanted to run language models internally, but the amount of GPU capacity needed could change with demand.</p>
+            <p>I provisioned a dedicated cluster, configured NVIDIA CUDA drivers and deployed Ollama. I set up autoscaling so the cluster could add GPU nodes when inference demand rose.</p>
+            <p>The social platform raised a different capacity question. How would the API behave at peak load? I built k6 simulations modeling <strong>more than one million users</strong>. The tests exposed bottlenecks in Laravel services, which I helped optimize alongside the team.</p>
+            <p>I also operated the streaming and messaging services behind the application, including Kafka, Flink, RabbitMQ and Redis, and upgraded PostgreSQL from version 12 to 13 without downtime.</p>
+          </div>
+        </article>
+        <article id="education" tabindex="-1">
+          <div class="period">Nov 2021 – Sep 2024</div>
+          <div>
+            <h3>Quizplus</h3>
+            <p class="role">DevOps Engineer (AWS &amp; Kubernetes)</p>
+            <p>At Quizplus, I worked across the AWS infrastructure behind an education platform. As the platform grew to about 20 microservices, keeping each service’s alerts up to date by hand became a problem. Similar services could end up with different rules.</p>
+            <p>I built a Java Spring Boot service that generated alerts from shared rules and connected it to Grafana and Alertmanager. That gave us one place to maintain the definitions as services changed.</p>
+            <p>My work extended to the systems the product team relied on. I upgraded production Aurora MySQL from 5.7 to 8.0, used AWS DMS to move data from MySQL to PostgreSQL and built an email campaign platform with Amazon SES and Postal.</p>
+            <p>I also reviewed the cost of network paths, compute capacity and paid tools across environments. Changes to VPC routing, compute sizing and the tools we hosted ourselves brought monthly cloud and tooling costs down by <strong>30%</strong>.</p>
+          </div>
+        </article>
+      </div>
+      <a class="profile-link" href="#recovery">Read the EKS incident report ↑</a>
+    </section>
+    <section id="certifications" tabindex="-1">
+      <div class="label">05 &nbsp; / &nbsp; Credentials</div>
+      <h2>Certifications &amp; education<span>.</span></h2>
+      <div class="honors">
+        <svg class="medal" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 3 95 28v53l-45 26L5 81V28Z" fill="#132d29" stroke="#f8d794" stroke-width="3"/><g stroke="#ffe0a2" stroke-width="3" fill="none"><circle cx="50" cy="55" r="22"/><circle cx="50" cy="55" r="6"/><path d="M50 49V23M46 23h8" transform="rotate(0.0 50 55)"/><path d="M50 49V23M46 23h8" transform="rotate(51.42857142857143 50 55)"/><path d="M50 49V23M46 23h8" transform="rotate(102.85714285714286 50 55)"/><path d="M50 49V23M46 23h8" transform="rotate(154.28571428571428 50 55)"/><path d="M50 49V23M46 23h8" transform="rotate(205.71428571428572 50 55)"/><path d="M50 49V23M46 23h8" transform="rotate(257.14285714285717 50 55)"/><path d="M50 49V23M46 23h8" transform="rotate(308.57142857142856 50 55)"/></g></svg>
+        <div><div class="issuer">The Linux Foundation</div><h3>Golden Kubestronaut <span>2025</span></h3><p>Kubestronaut · 2024</p></div>
+        <a class="outline" href="https://www.credly.com/users/khaled-taha.d2239b7c" target="_blank" rel="noopener noreferrer">Verify on Credly ↗</a>
+      </div>
+      <h3>AWS &amp; Kubernetes</h3>
+      <ul class="cert-list">
+        <li>AWS Certified Solutions Architect – Associate<span>Valid to 23 Jan 2027</span></li>
+        <li>AWS Certified SysOps Administrator – Associate<span>Valid to 6 Jul 2027</span></li>
+        <li>Certified Kubernetes Administrator (CKA)<span>Valid to 9 Feb 2027</span></li>
+      </ul>
+      <h3>Cloud native · Earned in 2025</h3>
+      <p class="note">These dates show when I earned each credential. Current validity is unverified.</p>
+      <ul class="cert-list">
+        <li>Kyverno Certified Associate (KCA)<span>Earned 2025</span></li>
+        <li>Certified Backstage Associate (CBA)<span>Earned 2025</span></li>
+        <li>Cilium Certified Associate (CCA)<span>Earned 2025</span></li>
+        <li>OpenTelemetry Certified Associate (OTCA)<span>Earned 2025</span></li>
+        <li>Certified Argo Project Associate (CAPA)<span>Earned 2025</span></li>
+        <li>Certified GitOps Associate (CGOA)<span>Earned 2025</span></li>
+        <li>Istio Certified Associate (ICA)<span>Earned 2025</span></li>
+        <li>Prometheus Certified Associate (PCA)<span>Earned 2025</span></li>
+      </ul>
+      <h3>Earlier certifications · Expired</h3>
+      <ul class="cert-list">
+        <li>Certified Kubernetes Security Specialist (CKS)<span>Expired 21 Dec 2026</span></li>
+        <li>Certified Kubernetes Application Developer (CKAD)<span>Expired 12 Dec 2026</span></li>
+        <li>Kubernetes and Cloud Native Security Associate (KCSA)<span>Expired 7 Dec 2026</span></li>
+        <li>Kubernetes and Cloud Native Associate (KCNA)<span>Expired 4 Dec 2026</span></li>
+        <li>Linux Foundation Certified System Administrator (LFCS)<span>Expired 27 Jul 2026</span></li>
+      </ul>
+      <h3>Education</h3>
+      <p class="school"><strong>Bachelor’s degree in Computer Science</strong><br>Arab American University of Palestine · September 2019 – October 2022 · GPA 3.63/4.0</p>
+    </section>
+    <section id="contact" tabindex="-1">
+      <div class="label">06 &nbsp; / &nbsp; Contact</div>
+      <div class="columns">
+        <div><h2>Let’s talk<span>.</span></h2><div id="network" aria-hidden="true"></div></div>
+        <div>
+          <p>I’m happy to talk about a role on your team or a specific project. If you’re planning a migration, a useful place to start is what needs to keep working while the move is underway.</p>
+          <a class="button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/k-taha3">Contact Khaled on LinkedIn <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>
+          <small>https://www.linkedin.com/in/k-taha3</small>
+          <div class="more"><a href="mailto:khaledtaha.dev2@gmail.com">khaledtaha.dev2@gmail.com</a><a href="Khaled-Taha-CV.pdf" download>Download CV (PDF) ↓</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Khaled Taha <a href="#top">Back to top ↑</a></footer>
+  <script>
+    // Chrome opens local PDF links in its viewer even with the download attribute.
+    if (location.protocol === 'file:') {
+      document.querySelectorAll('a[download]').forEach(link => {
+        link.removeAttribute('download');
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'View CV (PDF) ↗';
+      });
+    }
+  </script>
+</body>
+</html>
