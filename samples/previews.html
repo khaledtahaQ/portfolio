@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Preview environments for seven applications · DevOps case study</title>
+  <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+  <main>
+    <header>GitLab CI · Argo CD</header>
+    <h1>Preview environments for seven applications</h1>
+    <p>As teams consolidated development environments, reviewers still needed somewhere to try a particular change. I added temporary environments for <strong>seven applications</strong> so reviewers could open a working version of the app.</p>
+    <p>I connected GitLab CI with Argo CD ApplicationSets to create the temporary deployments. As teams moved to the new setup, I removed obsolete deployment stages across 20 repositories.</p>
+    <p>For the inventory application, I also set up blue-green delivery in development. Argo Rollouts let us send preview traffic to the new version and check its health before switching traffic over.</p>
+    <footer>DevOps case study · Khaled Taha</footer>
+  </main>
+</body>
+</html>

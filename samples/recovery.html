@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Restoring production traffic in 30 minutes · DevOps case study</title>
+  <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+  <main>
+    <header>Amazon EKS · Incident response</header>
+    <h1>Restoring production traffic in 30 minutes</h1>
+    <p>On our Amazon EKS cluster, worker nodes handled application traffic. Each worker used an agent called kubelet to stay connected to the Kubernetes control plane.</p>
+    <p>The workers disconnected. Each attempt to rejoin failed, leaving the cluster unable to serve requests. I connected directly to the affected EC2 instances to see what the machines were reporting.</p>
+    <p>The API server was rejecting the workers’ attempts to authenticate. That narrowed the investigation to the configuration Kubernetes used to recognize its nodes.</p>
+    <p>I traced the errors to an outdated ConfigMap that controlled node access. I corrected the configuration and watched the workers rejoin the cluster.</p>
+    <p>Once every worker had rejoined, I checked the result that mattered to customers. Production traffic was back in full within <strong>30 minutes</strong> of the outage.</p>
+    <footer>DevOps case study · Khaled Taha</footer>
+  </main>
+</body>
+</html>

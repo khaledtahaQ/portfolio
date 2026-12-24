@@ -1,0 +1,10 @@
+:root {color-scheme:dark; background:#090e11; color:#d5dfe0; font:clamp(1rem,1.3vw,1.18rem)/1.65 system-ui,sans-serif}
+body {margin:0}
+main {max-width:65ch; margin:auto; padding:clamp(2rem,7vw,6rem) 6vw}
+header,footer {font: .84rem/1.6 ui-monospace,monospace; color:#65f4c4}
+header {display:flex; align-items:center; gap:1em}
+header::before {content:""; width:2.5rem; border-top:2px solid}
+h1 {color:#f5f8f7; font-size:clamp(2rem,5vw,3.3rem); line-height:1.08; letter-spacing:-.04em; text-wrap:balance; margin:.6em 0 .85em}
+strong {color:#65f4c4}
+footer {margin-top:2.5rem; padding-top:1rem; border-top:1px solid #364548}
+@media print {body,header,h1,strong,footer {background:white;color:black}}

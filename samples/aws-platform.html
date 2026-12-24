@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Upgrading EKS without downtime · DevOps case study</title>
+  <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+  <main>
+    <header>Terraform · Amazon EKS</header>
+    <h1>Upgrading EKS without downtime</h1>
+    <p>We had about 20 microservices across development, staging and production. Parts of the AWS setup had been configured by hand, and we needed to move services between clusters while keeping them available.</p>
+    <p>I imported the existing AWS resources into reusable Terraform modules. Automated plan checks in merge requests let the team see what would change in each environment before applying it.</p>
+    <p>I upgraded Amazon EKS in stages from <strong>1.21 to 1.30</strong> and used Linkerd so services could communicate across clusters during the migration. The planned upgrades finished without downtime.</p>
+    <footer>DevOps case study · Khaled Taha</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Making database checks part of every release · DevOps case study</title>
+  <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+  <main>
+    <header>Flyway · GitLab CI</header>
+    <h1>Making database checks part of every release</h1>
+    <p>A single migration job ran for three hours and reached 5,119 customers. We had nearly <strong>7,800</strong> to get through before we could make database checks a required part of every release.</p>
+    <p>I split the Flyway migration across eight GitLab CI jobs. Each customer had to land in the same group every time, including on a retry. I used a stable hash to assign the groups.</p>
+    <p>The eight jobs finished in <strong>59–70 minutes</strong> on the first run. That eleven-minute gap mattered. If deployment started when the first job finished, some customers would still be waiting for their schema changes.</p>
+    <p>All 130 regression tests passed. I also ran a separate pipeline to verify that deployment waited for the slowest job. With that check in place, the team restored mandatory schema checks before production releases.</p>
+    <footer>DevOps case study · Khaled Taha</footer>
+  </main>
+</body>
+</html>

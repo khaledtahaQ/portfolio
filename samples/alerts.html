@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Which alerts deserved a page? · DevOps case study</title>
+  <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+  <main>
+    <header>Grafana · On-call</header>
+    <h1>Which alerts deserved a page?</h1>
+    <p>A brief rise in latency and an autoscaler running out of capacity can both look like trouble. Before asking someone to respond, I wanted to know how often each warning would have fired during an ordinary month.</p>
+    <p>I set up <strong>28 Grafana alert rules</strong> across four production workloads and replayed 30 days of telemetry to estimate alert volume. I sent early warnings to Slack so the team could investigate without paging someone for every short-lived spike.</p>
+    <p>The alerts helped me spot memory failures, autoscalers at their limits and HTTP errors affecting particular customers. I worked with the inventory team to separate problems that needed application changes from those we could address in the infrastructure.</p>
+    <footer>DevOps case study · Khaled Taha</footer>
+  </main>
+</body>
+</html>

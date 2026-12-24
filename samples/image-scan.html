@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>When should a vulnerability block a build? · DevOps case study</title>
+  <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+  <main>
+    <header>Trivy · Container security</header>
+    <h1>When should a vulnerability block a build?</h1>
+    <p>The first frontend image we scanned had <strong>13 high-severity findings</strong>. A report could tell developers what was in the image. We also needed a way to decide when a finding should stop a build.</p>
+    <p>I built a reusable Trivy component with two modes. A team could review the findings while its pipeline continued, or configure the job to block the build.</p>
+    <p>To resolve the last three findings, I pinned the base image and set minimum versions for the affected packages. I scanned the updated development image again. It had <strong>no high or critical findings</strong>.</p>
+    <footer>DevOps case study · Khaled Taha</footer>
+  </main>
+</body>
+</html>
